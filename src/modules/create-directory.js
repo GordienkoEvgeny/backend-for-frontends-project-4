@@ -6,6 +6,6 @@ export function createDirectory(dirPath) {
     .mkdir(dirPath, { recursive: true })
     .then(() => log(`✅ Директория ${dirPath} создана`))
     .catch((e) => {
-      throw new Error(`Ошибка создания директории ${dirPath}: ${error.message}`);
+      throw new Error(`Ошибка создания директории ${dirPath}: ${e.message}`);
     });
 }

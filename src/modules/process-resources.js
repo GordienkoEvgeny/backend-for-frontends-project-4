@@ -1,5 +1,6 @@
 import * as cheerio from "cheerio";
 import { getFileName } from "./get-file-name.js";
+import { normalizeUrl } from "./normalize-url.js";
 import { URL } from "node:url";
 import path from "node:path";
 
@@ -14,10 +15,11 @@ export function processResources(html, pageUrl, resourcesDirName) {
 
     if (src.startsWith("data:") || src.startsWith("#")) return;
 
-    const absoluteUrl = new URL(src, pageUrl);
+    const absoluteUrlStr = normalizeUrl(src, pageUrl);
+    const absoluteUrl = new URL(absoluteUrlStr);
+
     if (absoluteUrl.host !== baseUrl.host) return;
 
-    // срезаем завершающий слэш из пути чтобы не было лишнего дефиса в имени файла
     const cleanPathname = absoluteUrl.pathname.replace(/\/$/, "");
     const nameUrl = `${absoluteUrl.origin}${cleanPathname}`;
 

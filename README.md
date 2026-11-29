@@ -1,11 +1,6 @@
 [![CI](https://github.com/GordienkoEvgeny/backend-for-frontends-project-4/actions/workflows/ci.yml/badge.svg)](https://github.com/GordienkoEvgeny/backend-for-frontends-project-4/actions/workflows/ci.yml)
 [![hexlet-check](https://github.com/GordienkoEvgeny/backend-for-frontends-project-4/actions/workflows/hexlet-check.yml/badge.svg)](https://github.com/GordienkoEvgeny/backend-for-frontends-project-4/actions)
 
-- [Запись прогресса загрузки](https://asciinema.org/a/tZeL2O1FugAkxS0D)
-- [Запись обработки ошибок](https://asciinema.org/a/xPEJZOYspdW5HcpJ)
-- [Запись логирования](https://asciinema.org/a/3jCrVbfS6ZfdDj77)
-- [Запись работы утилиты](https://asciinema.org/a/d1ItvTJsVUn0F2bB)
-
 # Загрузчик страниц (JS)
 
 На базовом уровне научитесь работать с асинхронным кодом в JavaScript, писать тесты на Mock / Stub, работать с ошибками и исключениями, DOM, promises, async / await, работать с HTTP.
@@ -19,16 +14,33 @@
 
 ## Установка
 
-<!-- Опишите установку: клонирование, зависимости, переменные окружения -->
+1. Клонируйте репозиторий и перейдите в папку проекта:
 
 ```bash
 git clone https://github.com/GordienkoEvgeny/backend-for-frontends-project-4.git
 cd backend-for-frontends-project-4
 ```
 
+2. Установите зависимости:
+   ```bash
+   npm install
+   ```
+3. Сделайте пакет доступным глобально:
+   ```bash
+   npm link
+   ```
+
 ## Использование
 
-<!-- Добавьте примеры запуска и запись asciinema — именно это смотрит работодатель -->
+- Вывод справки: `page-loader --help`
+- Скачивание страницы: `page-loader https://ru.hexlet.io/courses`
+- С указанием директории: `page-loader --output /var/tmp https://ru.hexlet.io/courses`
+- С отладкой: `DEBUG=page-loader,axios page-loader https://ru.hexlet.io/courses`
+
+* [Запись прогресса загрузки](https://asciinema.org/a/tZeL2O1FugAkxS0D)
+* [Запись обработки ошибок](https://asciinema.org/a/xPEJZOYspdW5HcpJ)
+* [Запись логирования](https://asciinema.org/a/3jCrVbfS6ZfdDj77)
+* [Запись работы утилиты](https://asciinema.org/a/d1ItvTJsVUn0F2bB)
 
 ---
 

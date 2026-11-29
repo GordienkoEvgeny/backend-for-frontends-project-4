@@ -7,20 +7,13 @@ import { processResources } from "./process-resources.js";
 import { downloadWithProgress } from "./download-progress.js";
 import { downloadResources } from "./download-resources.js";
 import { log } from "./logger.js";
-import { URL } from "node:url";
+import { normalizeUrl } from "./normalize-url.js";
 
 export function output(saveDirPath = process.cwd(), link, useProgress) {
-  let normalizedLink = link;
-  try {
-    new URL(link);
-  } catch {
-    normalizedLink = new URL(link, "http://localhost").href;
-  }
-
+  const baseUrl = "http://localhost";
+  const normalizedLink = normalizeUrl(link, baseUrl);
   const fileName = getFileName(normalizedLink, ".html");
   const dirName = getFileName(normalizedLink, "_files");
-  let resourcesLinks = [];
-
   const fullFilesPath = path.join(saveDirPath, dirName);
 
   log(`ℹ️ Cтарт загрузки страницы ${normalizedLink}`);
@@ -36,27 +29,19 @@ export function output(saveDirPath = process.cwd(), link, useProgress) {
         dirName,
       );
 
-      resourcesLinks = resourceUrls.map((url) => url);
-
-      log(`ℹ️ Сохранение страницы`);
-
-      return saveFile(saveDirPath, fileName, modifiedHtml);
+      log("ℹ️ Сохранение страницы");
+      return saveFile(saveDirPath, fileName, modifiedHtml).then(() => resourceUrls);
     })
 
-    .then(() => {
-      log(`ℹ️ Cтарт создания директории`);
-      return createDirectory(fullFilesPath);
+    .then((resourceUrls) => {
+      log("ℹ️ Cтарт создания директории");
+      return createDirectory(fullFilesPath).then(() => resourceUrls);
     })
 
-    .then(() => {
-      log(`ℹ️ Cтарт загрузки ресурсов`);
-      if (useProgress) {
-        return downloadWithProgress(resourcesLinks, fullFilesPath);
-      }
-      return downloadResources(resourcesLinks, fullFilesPath);
-    })
-
-    .catch((e) => {
-      throw new Error(e.message);
+    .then((resourceUrls) => {
+      log("ℹ️ Cтарт загрузки ресурсов");
+      return useProgress
+        ? downloadWithProgress(resourceUrls, fullFilesPath)
+        : downloadResources(resourceUrls, fullFilesPath);
     });
 }

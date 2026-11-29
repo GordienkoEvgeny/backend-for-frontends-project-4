@@ -1,10 +1,7 @@
 #!/usr/bin/env node
 import { program } from "commander";
 import { output } from "./modules/output.js";
-
-import { createRequire } from "module";
-const require = createRequire(import.meta.url);
-require("axios-debug-log");
+import "axios-debug-log";
 
 const command = (links, options) => {
   const promises = links.map((link) => {

@@ -9,7 +9,6 @@ export function downloadResources(resources, resourcesDirPath) {
         return saveFile(resourcesDirPath, fileName, response.data);
       })
       .catch((error) => {
-        console.error(`❌ Ошибка при скачивании ${fileName}:`, error.message);
         return Promise.reject(error);
       });
   });
